@@ -5,15 +5,66 @@ import { Pause, Play, Star, ExternalLink } from "lucide-react";
 import { LoopingVideo } from "./LoopingVideo";
 import { googleProfile, googleReviews } from "@/lib/googleReviews";
 
-const videoUrl = "https://res.cloudinary.com/vt5gqi1c/video/upload/v1794895741/video-gallery/real-estate/DVTbtG-E-3x.mp4";
-const videoPoster = "https://res.cloudinary.com/vt5gqi1c/video/upload/so_0,w_540,h_960,c_fill/v1794895741/video-gallery/real-estate/DVTbtG-E-3x.jpg";
+const drinkVideos = [
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521621/Apple_juice.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795783796/Screenshot_2026-11-27_181921.png",
+    "name": "Apple juice"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795436675/Cold_Coffee_vid.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795784154/Screenshot_2026-11-27_182535.png",
+    "name": "Cold coffee"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521621/Pomegranate_juice.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795784418/Screenshot_2026-11-27_183005.png",
+    "name": "Pomegranate juice"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521621/Pineapple_juice.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795784541/Screenshot_2026-11-27_183212.png",
+    "name": "Pineapple juice"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521622/Kiwi_shake.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795785005/Screenshot_2026-11-27_183954.png",
+    "name": "Kiwi shake"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521621/Khajur_shake.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795785046/Screenshot_2026-11-27_184032.png",
+    "name": "Khajur shake"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521623/Mix_fruit_juice.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795785211/Screenshot_2026-11-27_184316.png",
+    "name": "Mixed fruit juice"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521621/Blueberry_shake.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795785286/Screenshot_2026-11-27_184435.png",
+    "name": "Blueberry shake"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795521620/Oreo_shake.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795785433/Screenshot_2026-11-27_184702.png",
+    "name": "Oreo shake"
+  },
+  {
+    "src": "https://res.cloudinary.com/l5vaptox/video/upload/v1795786986/mango-SHAKE.mp4",
+    "poster": "https://res.cloudinary.com/l5vaptox/image/upload/v1795786874/Tropical_Mango_Shake_Poster.png",
+    "name": "Mango shake"
+  }
+];
 
 function VideoPreview({ index, paused }: { index: number; paused: boolean }) {
+  const clip = drinkVideos[index];
   return <article className="junction-video">
     <div className="junction-video-frame">
-      <LoopingVideo src={videoUrl} poster={videoPoster} label={`Life at the junction, preview ${index + 1}`} paused={paused} />
+      <LoopingVideo src={clip.src} poster={clip.poster} label={clip.name} paused={paused} />
     </div>
-    <div className="video-caption"><span>AT THE JUNCTION</span><span>Preview {String(index+1).padStart(2,"0")}</span></div>
+    <div className="video-caption"><span>AT THE JUNCTION</span><span>{clip.name}</span></div>
   </article>;
 }
 
@@ -22,9 +73,9 @@ export function TestimonialVideos() {
   return <section className="junction-videos" aria-labelledby="video-title">
     <div className="junction-section-heading"><div><span className="station-label">THE PLATFORM, IN PLAY</span><h2 id="video-title">Good sips.<br /><em>Great company.</em></h2></div><div className="video-intro"><p>A little life at the junction.<br />Good moments, on a loop.</p><button className="marquee-toggle" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "Play the moments" : "Pause the moments"}</button></div></div>
     <div className={`video-marquee${paused ? " is-paused" : ""}`} role="region" aria-label="Continuously scrolling video previews">
-      <div className="video-marquee-track">{[0, 1].map(group => <div className="video-marquee-group" key={group} aria-hidden={group === 1 ? true : undefined} inert={group === 1 ? true : undefined}>{Array.from({length:5}, (_, i) => <VideoPreview key={i} index={i} paused={paused} />)}</div>)}</div>
+      <div className="video-marquee-track">{[0, 1].map(group => <div className="video-marquee-group" key={group} aria-hidden={group === 1 ? true : undefined} inert={group === 1 ? true : undefined}>{Array.from({length:drinkVideos.length}, (_, i) => <VideoPreview key={i} index={i} paused={paused} />)}</div>)}</div>
     </div>
-    <p className="preview-note">Preview gallery · The same sample clip is used throughout. Customer testimonial videos coming soon.</p>
+    <p className="preview-note">From fresh fruit to your favourite shake. Find your next sip at the junction.</p>
   </section>;
 }
 

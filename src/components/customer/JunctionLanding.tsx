@@ -25,7 +25,7 @@ export function JunctionLanding({ onMenu, onVisit }: Props) {
         <div className="hero-sip-ticket"><Ticket size={26} strokeWidth={1.3} /><div><span>ONE WAY TO A BETTER DAY</span><strong>Destination: your happy place.</strong></div><span className="hero-ticket-code">FRSH<br />CCU</span></div>
         <div className="editorial-route"><TrainFront size={22} strokeWidth={1.4} /><div><span>YOUR EVERYDAY REFRESHMENT STOP</span><strong>Juices & shakes, served with railway soul.</strong></div></div>
       </div>
-      <div className="editorial-hero-image"><Image sizes="(max-width: 700px) 100vw, 56vw" src="/images/junction-hero.png" alt="Fresh mango juice and a chocolate shake on a café counter beside a vintage green railway carriage" width={1536} height={1024} loading="eager" fetchPriority="high" /></div>
+      <div className="editorial-hero-image"><Image sizes="(max-width: 700px) 100vw, 56vw" src="/images/Hero_image.jpg" alt="Illustration of four friends enjoying fresh juices and shakes outside Froosh Junction" width={1536} height={1024} loading="eager" fetchPriority="high" /></div>
       <div className="editorial-platform"><span>FRESHLY AT THE JUNCTION</span><span>JUICES <i /> SHAKES <i /> GOOD COMPANY</span><button onClick={onVisit}><MapPin size={15} /> ENTALLY · KOLKATA</button></div>
     </section>
 
