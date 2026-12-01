@@ -1,35 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, Star, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { Pause, Play, Star, ExternalLink } from "lucide-react";
+import { LoopingVideo } from "./LoopingVideo";
 import { googleProfile, googleReviews } from "@/lib/googleReviews";
 
 const videoUrl = "https://res.cloudinary.com/vt5gqi1c/video/upload/v1794895741/video-gallery/real-estate/DVTbtG-E-3x.mp4";
 const videoPoster = "https://res.cloudinary.com/vt5gqi1c/video/upload/so_0,w_540,h_960,c_fill/v1794895741/video-gallery/real-estate/DVTbtG-E-3x.jpg";
 
-function VideoPreview({ index }: { index: number }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    if (started) void video.current?.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
-  }, [started]);
+function VideoPreview({ index, paused }: { index: number; paused: boolean }) {
   return <article className="junction-video">
     <div className="junction-video-frame">
-      <video ref={video} src={started ? videoUrl : undefined} poster={videoPoster} preload="none" controls={started} playsInline aria-label={`Testimonial preview ${index + 1}`} onPlay={event => { document.querySelectorAll<HTMLVideoElement>(".junction-video video").forEach(other=>{if(other!==event.currentTarget) other.pause();}); }} onError={()=>setFailed(true)} />
-      {!started && <button aria-label={`Play testimonial preview ${index + 1}`} onClick={() => { setStarted(true); setFailed(false); }}><Play size={25} fill="currentColor" /></button>}
-      {failed && <a className="video-fallback" href={videoUrl} target="_blank" rel="noreferrer">Open video</a>}
+      <LoopingVideo src={videoUrl} poster={videoPoster} label={`Life at the junction, preview ${index + 1}`} paused={paused} />
     </div>
     <div className="video-caption"><span>AT THE JUNCTION</span><span>Preview {String(index+1).padStart(2,"0")}</span></div>
   </article>;
 }
 
 export function TestimonialVideos() {
-  const rail = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
   return <section className="junction-videos" aria-labelledby="video-title">
-    <div className="junction-section-heading"><div><span className="station-label">THE PLATFORM, IN PLAY</span><h2 id="video-title">Good sips.<br /><em>Great company.</em></h2></div><div className="video-intro"><p>A little life at the junction.<br />Ten portrait previews, ready for your stories.</p><div className="rail-controls"><button aria-label="Previous videos" onClick={()=>rail.current?.scrollBy({left:-360,behavior:"smooth"})}><ChevronLeft /></button><button aria-label="Next videos" onClick={()=>rail.current?.scrollBy({left:360,behavior:"smooth"})}><ChevronRight /></button></div></div></div>
-    <div ref={rail} className="video-rail">{Array.from({length:10},(_,i)=><VideoPreview key={i} index={i} />)}</div>
-    <p className="preview-note">Preview gallery · The same sample clip is used in all ten slots. Customer testimonial videos coming soon.</p>
+    <div className="junction-section-heading"><div><span className="station-label">THE PLATFORM, IN PLAY</span><h2 id="video-title">Good sips.<br /><em>Great company.</em></h2></div><div className="video-intro"><p>A little life at the junction.<br />Good moments, on a loop.</p><button className="marquee-toggle" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "Play the moments" : "Pause the moments"}</button></div></div>
+    <div className={`video-marquee${paused ? " is-paused" : ""}`} role="region" aria-label="Continuously scrolling video previews">
+      <div className="video-marquee-track">{[0, 1].map(group => <div className="video-marquee-group" key={group} aria-hidden={group === 1 ? true : undefined} inert={group === 1 ? true : undefined}>{Array.from({length:5}, (_, i) => <VideoPreview key={i} index={i} paused={paused} />)}</div>)}</div>
+    </div>
+    <p className="preview-note">Preview gallery · The same sample clip is used throughout. Customer testimonial videos coming soon.</p>
   </section>;
 }
 

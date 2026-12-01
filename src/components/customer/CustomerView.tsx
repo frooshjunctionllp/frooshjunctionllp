@@ -58,7 +58,8 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
   const refreshCustomerState = () => {
     const pass = storageService.getCurrentCustomerPass();
     setCurrentPass(pass);
-    setOffers(storageService.getOffers());
+    const now = Date.now();
+    setOffers(storageService.getOffers().filter(offer => offer.status === "active" && Date.parse(offer.startDate) <= now && Date.parse(offer.endDate) >= now));
     if (pass) {
       setVouchers(storageService.getVouchersByPnr(pass.pnr));
     } else {
@@ -72,14 +73,21 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    const syncTabFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get("tab") || window.location.hash.slice(1);
       if (tabParam === "menu" || tabParam === "monitor" || tabParam === "offers" || tabParam === "contact" || tabParam === "home") {
         setActiveTab(tabParam);
+      } else {
+        setActiveTab("home");
       }
-    }
-    refreshCustomerState();
+    };
+    const initialRefresh = requestAnimationFrame(() => {
+      syncTabFromUrl();
+      refreshCustomerState();
+    });
+    window.addEventListener("popstate", syncTabFromUrl);
+    window.addEventListener("hashchange", syncTabFromUrl);
     window.addEventListener("froosh:change", refreshCustomerState);
     window.addEventListener("storage", refreshCustomerState);
     // Poll orders from MongoDB in background
@@ -111,6 +119,9 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
     return () => {
       window.removeEventListener("froosh:change", refreshCustomerState);
       window.removeEventListener("storage", refreshCustomerState);
+      window.removeEventListener("popstate", syncTabFromUrl);
+      window.removeEventListener("hashchange", syncTabFromUrl);
+      cancelAnimationFrame(initialRefresh);
       clearInterval(timer);
       clearInterval(pollInterval);
     };
@@ -144,23 +155,28 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
     refreshCustomerState();
   };
 
-  const isHomePage = activeTab !== "monitor";
+  const isHomePage = activeTab === "home" || activeTab === "contact";
   const scrollToSection = (tab: "home" | "menu" | "offers" | "contact") => {
     const id = tab === "contact" ? "visit" : tab;
     document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   };
   const navigate = (tab: typeof activeTab) => {
     setActiveTab(tab);
-    if (tab === "monitor") window.scrollTo({top:0});
-    else if (isHomePage) scrollToSection(tab);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tab");
+    url.hash = tab === "home" ? "" : tab;
+    window.history.pushState(null, "", url);
+    if (tab === activeTab && tab !== "monitor") scrollToSection(tab);
   };
   useEffect(() => {
-    if (activeTab === "monitor") return;
-    const frame = requestAnimationFrame(() => scrollToSection(activeTab));
+    const frame = requestAnimationFrame(() => {
+      if (activeTab === "contact") scrollToSection(activeTab);
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    });
     return () => cancelAnimationFrame(frame);
   }, [activeTab]);
 
-  const currentOffers = offers.filter(offer => offer.status === "active" && Date.parse(offer.startDate) <= Date.now() && Date.parse(offer.endDate) >= Date.now());
+  const currentOffers = offers;
 
   const cartCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
 
@@ -169,15 +185,16 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
       <JunctionHeader activeTab={activeTab} onTab={navigate} currentPass={currentPass} cartCount={cartCount} onAccount={() => setIsPassModalOpen(true)} onCart={() => setIsCheckoutModalOpen(true)} time={stationTime} />
 
       {/* Main Body */}
-      <main className={`station-main flex-1 ${isHomePage ? "" : "station-inner-screen"}`}>
+      <main className={`station-main flex-1 ${activeTab === "monitor" ? "station-inner-screen" : ""}`}>
         {/* ================= TAB 1: HOME (FRESH ARRIVALS) ================= */}
         {isHomePage && <div id="home">
           {activeOrder && currentPass?.pnr === activeOrder.pnr && !["completed", "cancelled"].includes(activeOrder.orderStatus) && <button className="station-active-order" onClick={() => setIsTrackerModalOpen(true)}><Train size={20} /> Ticket {activeOrder.id} · {activeOrder.orderStatus}<strong>Track your order</strong></button>}
-          <JunctionLanding onMenu={() => navigate("menu")} onVisit={() => navigate("contact")}
-            menuSection={<JunctionMenu products={products} categories={categories} onChoose={setCustomizingProduct} />}
-            offersSection={<section id="offers" className="junction-home-offers" aria-labelledby="home-offers-title"><div className="junction-section-heading"><div><span className="station-label">ON THE OFFERS BOARD</span><h2 id="home-offers-title">A little extra<br /><em>for your journey.</em></h2></div><p>Current offers and rewards,<br />right here at the junction.</p></div>{currentOffers.length ? <OffersAndContestsView offers={currentOffers} currentPass={currentPass} onOpenPassModal={() => setIsPassModalOpen(true)} onExploreMenu={() => navigate("menu")} /> : <div className="junction-offers-empty"><Ticket size={30} /><div><h3>Good things are on their way.</h3><p>There are no active offers right now. Check back for our next special.</p></div><button className="station-text-button" onClick={() => navigate("menu")}>Explore the menu</button></div>}</section>}
-          />
+          <JunctionLanding onMenu={() => navigate("menu")} onVisit={() => navigate("contact")} />
         </div>}
+
+        {activeTab === "menu" && <JunctionMenu products={products} categories={categories} onChoose={setCustomizingProduct} />}
+
+        {activeTab === "offers" && <section id="offers" className="junction-home-offers" aria-labelledby="offers-title"><div className="junction-section-heading"><div><span className="station-label">ON THE OFFERS BOARD</span><h2 id="offers-title">Your next<br /><em>happy little bonus.</em></h2></div></div>{currentOffers.length ? <OffersAndContestsView offers={currentOffers} currentPass={currentPass} onOpenPassModal={() => setIsPassModalOpen(true)} onExploreMenu={() => navigate("menu")} /> : <div className="junction-offers-empty"><Ticket size={30} /><div><h3>Good things are on their way.</h3><p>There are no active offers right now. Check back for our next special.</p></div><button className="station-text-button" onClick={() => navigate("menu")}>Explore the menu</button></div>}</section>}
 
         {/* ================= TAB 3: PERSONAL DRINK MONITOR & HABIT TRACKER (NO COST) ================= */}
         {activeTab === "monitor" && (
