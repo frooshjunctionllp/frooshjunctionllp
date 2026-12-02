@@ -372,77 +372,85 @@
 .junction-sticker { display:block; object-fit:contain; pointer-events:none; user-select:none; height:auto; flex-shrink:0; }
 .hero-stickers { position:absolute; inset:0; z-index:0; pointer-events:none; }
 .hero-stickers .junction-sticker { position:absolute; animation:froosh-sticker-float 6s ease-in-out infinite alternate; }
-.hero-sticker-citrus { width:105px; top:4%; right:5%; rotate:10deg; }
-.hero-sticker-juice { width:90px; bottom:3%; right:4%; rotate:9deg; animation-delay:-3s!important; }
-.hero-sticker-note { display:flex; align-items:center; gap:12px; width:fit-content; max-width:calc(100% - 70px); margin-top:26px; }
-.hero-sticker-note>.junction-sticker { width:95px; rotate:-6deg; }
+.hero-sticker-citrus { width:160px; top:0; right:1%; rotate:10deg; }
+.hero-sticker-juice { width:145px; bottom:0; right:0; rotate:9deg; animation-delay:-3s!important; }
+.hero-sticker-note { display:flex; align-items:center; gap:8px; width:fit-content; max-width:calc(100% - 90px); margin-top:26px; }
+.hero-sticker-note>.junction-sticker { width:160px; rotate:-6deg; }
 .hero-sticker-note span { display:block; font:9px/1.7 monospace; letter-spacing:1px; }
 .hero-sticker-note strong { display:block; font-size:12px; line-height:1.6; font-weight:500; margin-top:3px; }
 .how-sticker-makers { display:flex; align-items:flex-end; justify-content:center; gap:2px; margin-right:3vw; }
-.how-sticker-makers .junction-sticker { width:130px; }
+.how-sticker-makers .junction-sticker { width:210px; }
 .how-sticker-makers .junction-sticker:first-child { rotate:-5deg; }
 .how-sticker-makers .junction-sticker:last-child { rotate:5deg; }
-.junction-steps li { align-items:center; }
-.junction-step-art { display:grid; place-items:center; flex-shrink:0; width:90px; }
-.junction-step-art .junction-sticker { width:90px; max-height:116px; }
+.junction-steps li { flex-direction:column; align-items:flex-start; }
+.junction-step-art { display:grid; place-items:center; flex-shrink:0; width:160px; height:190px; }
+.junction-step-art .junction-sticker { width:160px; height:190px; }
 .junction-steps h3 { font-size:20px; }
-.video-intro { flex-direction:row; align-items:center; gap:24px; }
+.junction-videos .junction-section-heading { align-items:center; }
+.video-intro { flex-direction:column; align-items:flex-start; gap:24px; }
 .social-sticker-friends { display:flex; align-items:flex-end; flex-shrink:0; }
-.social-sticker-friends .junction-sticker { width:75px; }
-.social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-24px; }
+.social-sticker-friends .junction-sticker { width:135px; }
+.social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-45px; }
 .social-sticker-friends .junction-sticker:first-child { rotate:-6deg; }
 .social-sticker-friends .junction-sticker:last-child { rotate:6deg; }
 .social-video-copy p { font-size:15px; line-height:1.8; }
 .social-video-copy .marquee-toggle { margin-top:15px; }
-.visit-sticker-shop { width:240px; margin-top:22px; rotate:-3deg; }
+.visit-sticker-shop { width:400px; max-width:100%; margin-top:22px; rotate:-3deg; }
 .review-invite-kicker { display:flex; align-items:center; gap:22px; }
-.review-invite-kicker>.junction-sticker { width:85px; rotate:8deg; }
+.review-invite-kicker>.junction-sticker { width:160px; rotate:8deg; }
 @keyframes froosh-sticker-float { from { transform:translateY(-3px) rotate(-2deg); } to { transform:translateY(4px) rotate(2deg); } }
 @media(min-width:701px) and (max-height:850px) { .hero-sticker-note { margin-top:20px; } }
 @media(min-width:701px) and (max-width:1100px) {
-  .hero-sticker-citrus { width:78px; right:3%; }
-  .hero-sticker-juice { width:65px; right:2%; }
+  .hero-sticker-citrus { width:125px; top:-1.5%; right:3%; }
+  .hero-sticker-juice { width:100px; right:2%; }
   .hero-sticker-note { max-width:calc(100% - 35px); gap:8px; }
-  .hero-sticker-note>.junction-sticker { width:74px; }
+  .hero-sticker-note>.junction-sticker { width:130px; }
   .hero-sticker-note span { font-size:8px; letter-spacing:.5px; }
   .hero-sticker-note strong { font-size:11px; }
-  .how-sticker-makers .junction-sticker { width:110px; }
+  .how-sticker-makers .junction-sticker { width:170px; }
   .video-intro { gap:12px; }
-  .social-sticker-friends .junction-sticker { width:65px; }
+  .social-sticker-friends .junction-sticker { width:120px; }
 }
 @media(max-width:700px) {
-  .hero-sticker-citrus { width:66px; top:4%; right:5%; }
+  .hero-sticker-citrus { width:108px; top:0; right:0; }
   .hero-sticker-juice { display:none; }
-  .hero-sticker-note { margin-top:18px; max-width:100%; gap:12px; }
-  .hero-sticker-note>.junction-sticker { width:86px; }
+  .editorial-hero-copy { padding-block:15px; }
+  .junction-editorial-hero { grid-template-rows:auto minmax(200px,1fr) auto; }
+  .editorial-hero-image { min-height:200px; }
+  .hero-sticker-note { margin-top:12px; max-width:100%; gap:8px; }
+  .hero-sticker-note>.junction-sticker { width:140px; }
   .hero-sticker-note span { font-size:8px; letter-spacing:.7px; }
   .hero-sticker-note strong { font-size:11px; }
-  .junction-how .junction-section-heading { position:relative; padding-right:110px; min-height:155px; justify-content:center; }
+  .junction-how .junction-section-heading { padding-right:0; min-height:0; gap:22px; }
   .junction-how .junction-section-heading h2 { font-size:clamp(29px,8vw,38px); }
-  .how-sticker-makers { position:absolute; right:-6px; bottom:0; margin:0; gap:0; }
-  .how-sticker-makers .junction-sticker { width:72px; }
-  .how-sticker-makers .junction-sticker+.junction-sticker { margin-left:-24px; }
-  .junction-steps { gap:30px; }
-  .junction-step-art { width:80px; }
-  .junction-step-art .junction-sticker { width:80px; max-height:103px; }
+  .how-sticker-makers { position:relative; align-self:center; margin:0; gap:0; }
+  .how-sticker-makers .junction-sticker { width:140px; }
+  .how-sticker-makers .junction-sticker+.junction-sticker { margin-left:-10px; }
+  .junction-steps { gap:36px; }
+  .junction-steps li { flex-direction:row; align-items:center; }
+  .junction-step-art { width:120px; height:155px; }
+  .junction-step-art .junction-sticker { width:120px; height:155px; max-height:none; }
   .junction-steps h3 { font-size:19px; }
-  .video-intro { flex-direction:row; flex-wrap:nowrap; justify-content:flex-start; gap:16px; }
-  .social-sticker-friends .junction-sticker { width:65px; }
-  .social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-26px; }
+  .video-intro { flex-direction:column; align-items:flex-start; flex-wrap:nowrap; justify-content:flex-start; gap:18px; }
+  .social-sticker-friends .junction-sticker { width:120px; }
+  .social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-35px; }
   .social-video-copy p { font-size:13px; }
   .social-video-copy .marquee-toggle { margin-top:8px; }
-  .visit-sticker-shop { width:210px; margin-top:20px; }
+  .visit-sticker-shop { width:340px; margin-top:20px; }
   .review-invite-kicker { gap:12px; }
-  .review-invite-kicker>.junction-sticker { width:70px; }
+  .review-invite-kicker>.station-label { flex:1; }
+  .review-invite-kicker>.junction-sticker { width:130px; }
 }
 @media(max-width:359px) {
-  .hero-sticker-citrus { width:54px; top:5%; right:3%; }
+  .hero-sticker-citrus { width:90px; top:0; right:0; }
   .hero-sticker-note { gap:7px; }
-  .hero-sticker-note>.junction-sticker { width:74px; }
-  .junction-how .junction-section-heading { padding-right:92px; }
-  .how-sticker-makers .junction-sticker { width:62px; }
-  .social-sticker-friends .junction-sticker { width:55px; }
-  .social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-25px; }
+  .hero-sticker-note>.junction-sticker { width:130px; }
+  .junction-how .junction-section-heading { padding-right:0; }
+  .how-sticker-makers .junction-sticker { width:125px; }
+  .junction-step-art { width:105px; height:140px; }
+  .junction-step-art .junction-sticker { width:105px; height:140px; }
+  .social-sticker-friends .junction-sticker { width:110px; }
+  .social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-35px; }
   .video-intro { gap:10px; }
   .social-video-copy p { font-size:12px; }
   .marquee-toggle { font-size:11px; }

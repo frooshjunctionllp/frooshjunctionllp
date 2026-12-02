@@ -23,7 +23,7 @@ function cloudinaryStickerLoader({ src, width }: ImageLoaderProps) {
 }
 
 /** Supplied transparent artwork, served at the size needed for its placement. */
-export function JunctionSticker({ name, className = "", sizes = "(max-width: 700px) 100px, 180px", eager = false }: {
+export function JunctionSticker({ name, className = "", sizes = "(max-width: 700px) 160px, 240px", eager = false }: {
   name: keyof typeof stickers;
   className?: string;
   sizes?: string;
