@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Pause, Play, Star, ExternalLink } from "lucide-react";
 import { LoopingVideo } from "./LoopingVideo";
+import { JunctionSticker } from "./JunctionSticker";
 import { googleProfile, googleReviews } from "@/lib/googleReviews";
 
 const drinkVideos = [
@@ -71,7 +72,7 @@ function VideoPreview({ index, paused }: { index: number; paused: boolean }) {
 export function TestimonialVideos() {
   const [paused, setPaused] = useState(false);
   return <section className="junction-videos" aria-labelledby="video-title">
-    <div className="junction-section-heading"><div><span className="station-label">THE PLATFORM, IN PLAY</span><h2 id="video-title">Good sips.<br /><em>Great company.</em></h2></div><div className="video-intro"><p>A little life at the junction.<br />Good moments, on a loop.</p><button className="marquee-toggle" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "Play the moments" : "Pause the moments"}</button></div></div>
+    <div className="junction-section-heading"><div><span className="station-label">THE PLATFORM, IN PLAY</span><h2 id="video-title">Good sips.<br /><em>Great company.</em></h2></div><div className="video-intro"><div className="social-sticker-friends" aria-hidden="true"><JunctionSticker name="boy" /><JunctionSticker name="girl" /><JunctionSticker name="girlTwo" /></div><div className="social-video-copy"><p>A little life at the junction.<br />Good moments, on a loop.</p><button className="marquee-toggle" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "Play the moments" : "Pause the moments"}</button></div></div></div>
     <div className={`video-marquee${paused ? " is-paused" : ""}`} role="region" aria-label="Continuously scrolling video previews">
       <div className="video-marquee-track">{[0, 1].map(group => <div className="video-marquee-group" key={group} aria-hidden={group === 1 ? true : undefined} inert={group === 1 ? true : undefined}>{Array.from({length:drinkVideos.length}, (_, i) => <VideoPreview key={i} index={i} paused={paused} />)}</div>)}</div>
     </div>

@@ -138,7 +138,6 @@
 .junction-last-stop p svg { flex-shrink:0; color:#ffcf24; }
 .junction-last-stop a { display:block; margin:18px 0; font-size:18px; }
 .junction-last-stop .station-button { background:#ffcf24; color:#164735; }
-.last-stop-leaf { position:absolute; bottom:-45px; right:-25px; color:#ffffff15; pointer-events:none; }
 .train-departure { background:#ffcf24; padding-top:23px; overflow:hidden; }
 .train-departure-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:0 5vw; font:700 12px/1.7 monospace; letter-spacing:2px; }
 .train-departure-heading button { letter-spacing:0; font-size:12px; padding:7px 10px; border:1px solid #164735; }
@@ -312,26 +311,12 @@
 /* Fresh-route campaign details and viewport-filling hero. */
 .junction-editorial-hero { min-height:calc(100svh - 131px); min-height:calc(100dvh - 131px); grid-template-rows:minmax(0,1fr) auto; }
 .editorial-hero-copy { position:relative; isolation:isolate; overflow:hidden; min-height:0; padding-block:clamp(40px,6vh,90px); background:#fffdf6; }
-.editorial-hero-copy> :not(.junction-doodles) { position:relative; z-index:1; }
+.editorial-hero-copy> :not(.hero-stickers) { position:relative; z-index:1; }
 .editorial-hero-copy h1 { margin:22px 0; }
 .hero-fresh-note { display:flex; gap:9px; align-items:center; margin-top:32px; color:#65745b; font:italic 17px Georgia,serif; }
 .hero-fresh-note>span { width:7px; height:7px; background:#df3228; border-radius:50%; }
-.hero-sip-ticket { display:flex; align-items:center; gap:13px; width:min(100%,350px); padding:16px 18px; margin-top:32px; border:1px solid #1647354d; background:#ffcf241a; transform:rotate(-3deg); border-radius:2px; }
-.hero-sip-ticket>svg { flex-shrink:0; color:#cf3028; }
-.hero-sip-ticket div>span { display:block; font:9px/1.6 monospace; letter-spacing:1px; }
-.hero-sip-ticket strong { display:block; margin-top:4px; font-size:12px; font-weight:500; }
-.hero-ticket-code { margin-left:auto; padding-left:14px; border-left:1px dashed #16473570; font:11px/1.7 monospace; }
 .editorial-route { margin-top:32px; }
-.junction-doodles { position:absolute; inset:0; pointer-events:none; z-index:0; }
-.doodle { position:absolute; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; animation:froosh-doodle-float 7s ease-in-out infinite alternate; }
-.doodle-citrus { color:#cf3028; width:95px; top:4%; right:6%; rotate:18deg; }
-.doodle-spark { color:#b88b10; width:47px; top:47%; right:8%; animation-delay:-3s; }
-.doodle-leaf { color:#164735; width:90px; bottom:3%; right:3%; rotate:-16deg; animation-delay:-5s; }
-.how-doodles .doodle-citrus { width:110px; top:8%; right:17%; opacity:.6; }
-.how-doodles .doodle-spark { top:17%; right:34%; opacity:.55; }
-.how-doodles .doodle-leaf { display:none; }
 .junction-how>.junction-section-heading,.junction-steps { position:relative; z-index:1; }
-@keyframes froosh-doodle-float { from { transform:translateY(-5px) rotate(-4deg); } to { transform:translateY(7px) rotate(5deg); } }
 .story-copy { min-width:0; }
 .story-featured-drink { min-width:0; margin:0; }
 .story-video-frame { position:relative; aspect-ratio:16/9; background:#103729; overflow:hidden; border:1px solid #ffffff30; }
@@ -356,7 +341,6 @@
   .editorial-hero-copy>p { font-size:14px; line-height:1.7; }
   .hero-fresh-note { margin-top:16px; font-size:15px; }
   .editorial-hero-actions { margin-top:18px; }
-  .hero-sip-ticket { margin-top:20px; padding:10px 14px; }
   .editorial-route { display:none; }
 }
 @media(min-width:1700px) { .editorial-hero-copy { min-height:0; } }
@@ -365,11 +349,6 @@
   .editorial-route { display:none; }
   .station-logo img { width:150px; height:70px; }
   .junction-editorial-hero { min-height:calc(100dvh - 127px); }
-  .hero-sip-ticket { padding:12px; gap:9px; }
-  .hero-sip-ticket div>span { font-size:8px; letter-spacing:.5px; }
-  .hero-sip-ticket strong { font-size:11px; }
-  .doodle-citrus { width:70px; }
-  .doodle-spark { right:4%; width:35px; }
 }
 @media(max-width:700px) {
   .station-logo img { width:140px; height:62px; }
@@ -379,19 +358,92 @@
   .editorial-hero-copy h1 { font-size:clamp(52px,14vw,76px); margin:14px 0; }
   .editorial-hero-copy>p { line-height:1.7; }
   .editorial-hero-actions { margin-top:20px; }
-  .hero-sip-ticket { margin-top:18px; width:min(100%,320px); padding:10px 14px; }
   .editorial-hero-image { aspect-ratio:auto; min-height:220px; }
-  .hero-doodles .doodle-citrus { top:6%; right:5%; width:64px; }
-  .hero-doodles .doodle-spark { right:7%; top:40%; width:33px; }
-  .hero-doodles .doodle-leaf { display:none; }
   .story-featured-drink figcaption { padding-top:16px; gap:12px; }
   .story-featured-drink figcaption strong { font-size:28px; }
   .story-featured-drink figcaption>span { font-size:13px; }
-  .how-doodles .doodle-citrus { width:75px; top:8%; right:7%; }
-  .how-doodles .doodle-spark { display:none; }
   .video-marquee { --video-gap:15px; margin-inline:-22px; }
   .video-marquee .junction-video { width:65vw; max-width:280px; }
   .video-intro { flex-wrap:wrap; }
   .marquee-toggle { white-space:nowrap; font-size:12px; }
 }
 @media(prefers-reduced-motion:reduce) { .video-marquee { overflow-x:auto; } .video-marquee-group[aria-hidden="true"] { display:none; } }
+/* Supplied sticker illustrations: contextual accents with room around the copy. */
+.junction-sticker { display:block; object-fit:contain; pointer-events:none; user-select:none; height:auto; flex-shrink:0; }
+.hero-stickers { position:absolute; inset:0; z-index:0; pointer-events:none; }
+.hero-stickers .junction-sticker { position:absolute; animation:froosh-sticker-float 6s ease-in-out infinite alternate; }
+.hero-sticker-citrus { width:105px; top:4%; right:5%; rotate:10deg; }
+.hero-sticker-juice { width:90px; bottom:3%; right:4%; rotate:9deg; animation-delay:-3s!important; }
+.hero-sticker-note { display:flex; align-items:center; gap:12px; width:fit-content; max-width:calc(100% - 70px); margin-top:26px; }
+.hero-sticker-note>.junction-sticker { width:95px; rotate:-6deg; }
+.hero-sticker-note span { display:block; font:9px/1.7 monospace; letter-spacing:1px; }
+.hero-sticker-note strong { display:block; font-size:12px; line-height:1.6; font-weight:500; margin-top:3px; }
+.how-sticker-makers { display:flex; align-items:flex-end; justify-content:center; gap:2px; margin-right:3vw; }
+.how-sticker-makers .junction-sticker { width:130px; }
+.how-sticker-makers .junction-sticker:first-child { rotate:-5deg; }
+.how-sticker-makers .junction-sticker:last-child { rotate:5deg; }
+.junction-steps li { align-items:center; }
+.junction-step-art { display:grid; place-items:center; flex-shrink:0; width:90px; }
+.junction-step-art .junction-sticker { width:90px; max-height:116px; }
+.junction-steps h3 { font-size:20px; }
+.video-intro { flex-direction:row; align-items:center; gap:24px; }
+.social-sticker-friends { display:flex; align-items:flex-end; flex-shrink:0; }
+.social-sticker-friends .junction-sticker { width:75px; }
+.social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-24px; }
+.social-sticker-friends .junction-sticker:first-child { rotate:-6deg; }
+.social-sticker-friends .junction-sticker:last-child { rotate:6deg; }
+.social-video-copy p { font-size:15px; line-height:1.8; }
+.social-video-copy .marquee-toggle { margin-top:15px; }
+.visit-sticker-shop { width:240px; margin-top:22px; rotate:-3deg; }
+.review-invite-kicker { display:flex; align-items:center; gap:22px; }
+.review-invite-kicker>.junction-sticker { width:85px; rotate:8deg; }
+@keyframes froosh-sticker-float { from { transform:translateY(-3px) rotate(-2deg); } to { transform:translateY(4px) rotate(2deg); } }
+@media(min-width:701px) and (max-height:850px) { .hero-sticker-note { margin-top:20px; } }
+@media(min-width:701px) and (max-width:1100px) {
+  .hero-sticker-citrus { width:78px; right:3%; }
+  .hero-sticker-juice { width:65px; right:2%; }
+  .hero-sticker-note { max-width:calc(100% - 35px); gap:8px; }
+  .hero-sticker-note>.junction-sticker { width:74px; }
+  .hero-sticker-note span { font-size:8px; letter-spacing:.5px; }
+  .hero-sticker-note strong { font-size:11px; }
+  .how-sticker-makers .junction-sticker { width:110px; }
+  .video-intro { gap:12px; }
+  .social-sticker-friends .junction-sticker { width:65px; }
+}
+@media(max-width:700px) {
+  .hero-sticker-citrus { width:66px; top:4%; right:5%; }
+  .hero-sticker-juice { display:none; }
+  .hero-sticker-note { margin-top:18px; max-width:100%; gap:12px; }
+  .hero-sticker-note>.junction-sticker { width:86px; }
+  .hero-sticker-note span { font-size:8px; letter-spacing:.7px; }
+  .hero-sticker-note strong { font-size:11px; }
+  .junction-how .junction-section-heading { position:relative; padding-right:110px; min-height:155px; justify-content:center; }
+  .junction-how .junction-section-heading h2 { font-size:clamp(29px,8vw,38px); }
+  .how-sticker-makers { position:absolute; right:-6px; bottom:0; margin:0; gap:0; }
+  .how-sticker-makers .junction-sticker { width:72px; }
+  .how-sticker-makers .junction-sticker+.junction-sticker { margin-left:-24px; }
+  .junction-steps { gap:30px; }
+  .junction-step-art { width:80px; }
+  .junction-step-art .junction-sticker { width:80px; max-height:103px; }
+  .junction-steps h3 { font-size:19px; }
+  .video-intro { flex-direction:row; flex-wrap:nowrap; justify-content:flex-start; gap:16px; }
+  .social-sticker-friends .junction-sticker { width:65px; }
+  .social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-26px; }
+  .social-video-copy p { font-size:13px; }
+  .social-video-copy .marquee-toggle { margin-top:8px; }
+  .visit-sticker-shop { width:210px; margin-top:20px; }
+  .review-invite-kicker { gap:12px; }
+  .review-invite-kicker>.junction-sticker { width:70px; }
+}
+@media(max-width:359px) {
+  .hero-sticker-citrus { width:54px; top:5%; right:3%; }
+  .hero-sticker-note { gap:7px; }
+  .hero-sticker-note>.junction-sticker { width:74px; }
+  .junction-how .junction-section-heading { padding-right:92px; }
+  .how-sticker-makers .junction-sticker { width:62px; }
+  .social-sticker-friends .junction-sticker { width:55px; }
+  .social-sticker-friends .junction-sticker+.junction-sticker { margin-left:-25px; }
+  .video-intro { gap:10px; }
+  .social-video-copy p { font-size:12px; }
+  .marquee-toggle { font-size:11px; }
+}
