@@ -99,7 +99,7 @@ export const StaffLoginForm: React.FC<StaffLoginFormProps> = ({
         <div className="text-center mb-6">
           <div className="flex justify-center mb-3">
             <img
-              src="https://res.cloudinary.com/l5vaptox/image/upload/v1795431381/Juice_page_1.png"
+              src="https://res.cloudinary.com/l5vaptox/image/upload/v1796282915/AAA.png"
               alt="Froosh Junction"
               className="h-16 w-auto object-contain drop-shadow-sm"
             />
