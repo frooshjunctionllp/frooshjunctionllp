@@ -8,7 +8,7 @@
 .station-announcement>span { display:flex; align-items:center; gap:8px; }
 .station-header { position:sticky; top:0; z-index:40; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:10px 4vw; background:#fff; border-bottom:1px solid #16473526; }
 .station-logo { flex-shrink:0; }
-.station-logo img { width:170px; height:74px; object-fit:contain; }
+.station-logo img { width:220px; height:74px; object-fit:contain; }
 .station-navigation { display:flex; align-items:center; gap:28px; }
 .station-navigation button { font-size:14px; padding:12px 0; border-bottom:2px solid transparent; }
 .station-navigation button[aria-current] { color:#df3228; border-color:#df3228; font-weight:700; }
@@ -347,11 +347,11 @@
 @media(max-width:1100px) and (min-width:701px) {
   .editorial-hero-copy { min-height:0; }
   .editorial-route { display:none; }
-  .station-logo img { width:150px; height:70px; }
+  .station-logo img { width:190px; height:70px; }
   .junction-editorial-hero { min-height:calc(100dvh - 127px); }
 }
 @media(max-width:700px) {
-  .station-logo img { width:140px; height:62px; }
+  .station-logo img { width:170px; height:62px; }
   .junction-editorial-hero { min-height:calc(100svh - 160px); min-height:calc(100dvh - 160px); grid-template-rows:auto minmax(220px,1fr) auto; }
   .editorial-hero-copy { padding:21px 24px; }
   .hero-fresh-note { margin-top:16px; font-size:15px; }
@@ -455,16 +455,18 @@
   .social-video-copy p { font-size:12px; }
   .marquee-toggle { font-size:11px; }
 }
-/* A launch seal on the featured drink film. */
-.paan-launch-sticker { position:absolute; top:16px; right:16px; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; width:112px; aspect-ratio:1; border:2px solid #164735; border-radius:50%; background:#ffcf24; color:#164735; box-shadow:0 0 0 4px #ffcf24,3px 6px 0 #10372940; transform:rotate(9deg); pointer-events:none; }
-.paan-launch-sticker>span:first-child { font-size:17px; line-height:1; margin-bottom:6px; }
-.paan-launch-sticker>span:nth-child(2) { font:700 10px/1.4 monospace; letter-spacing:1.4px; }
-.paan-launch-sticker strong { font:italic 30px/1.1 Georgia,serif; }
-.paan-launch-sticker-foot { font:700 7px/1.5 monospace; letter-spacing:.8px; margin-top:7px; }
+/* A die-cut launch sticker on the top-left corner of the featured film. */
+.paan-launch-sticker { position:absolute; top:15px; left:15px; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; width:140px; aspect-ratio:1; color:#fff9e9; transform:rotate(-9deg); filter:drop-shadow(2px 4px 0 #10372950); pointer-events:none; }
+.paan-launch-sticker::before { content:""; position:absolute; inset:0; background:#cf3028; clip-path:polygon(50% 0%,58% 7%,69% 4%,74% 14%,85% 15%,86% 26%,96% 31%,93% 42%,100% 50%,93% 58%,96% 69%,86% 74%,85% 85%,74% 86%,69% 96%,58% 93%,50% 100%,42% 93%,31% 96%,26% 86%,15% 85%,14% 74%,4% 69%,7% 58%,0% 50%,7% 42%,4% 31%,14% 26%,15% 15%,26% 14%,31% 4%,42% 7%); }
+.paan-launch-sticker::after { content:""; position:absolute; inset:13px; border:1px dashed #fff6da99; border-radius:50%; }
+.paan-launch-sticker>span,.paan-launch-sticker>strong { position:relative; z-index:1; }
+.paan-launch-sticker-kicker { font:700 9px/1.5 monospace; letter-spacing:1px; color:#ffdf68; margin-bottom:7px; }
+.paan-launch-sticker strong { font:900 25px/.94 var(--font-sans); letter-spacing:-.7px; text-align:center; }
+.paan-launch-sticker-foot { font:700 7px/1.5 monospace; letter-spacing:1px; margin-top:10px; }
 @media(max-width:700px) {
-  .paan-launch-sticker { top:12px; right:12px; width:84px; box-shadow:0 0 0 3px #ffcf24,2px 4px 0 #10372940; }
-  .paan-launch-sticker>span:first-child { font-size:12px; margin-bottom:4px; }
-  .paan-launch-sticker>span:nth-child(2) { font-size:8px; letter-spacing:.8px; }
-  .paan-launch-sticker strong { font-size:24px; }
-  .paan-launch-sticker-foot { font-size:6px; margin-top:5px; letter-spacing:.4px; }
+  .paan-launch-sticker { top:10px; left:10px; width:102px; }
+  .paan-launch-sticker::after { inset:10px; }
+  .paan-launch-sticker-kicker { font-size:6px; letter-spacing:.7px; margin-bottom:5px; }
+  .paan-launch-sticker strong { font-size:19px; }
+  .paan-launch-sticker-foot { font-size:5px; letter-spacing:.6px; margin-top:7px; }
 }
